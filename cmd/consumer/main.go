@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"log"
+	"os"
 	"time"
 
 	clickhousewriter "github.com/hakrsh/clickhouse-event-poc/internal/clickhouse"
@@ -18,8 +19,12 @@ const (
 )
 
 func main() {
+	host := os.Getenv("KAFKA_BROKER")
+	if host == "" {
+		log.Fatal("KAFKA_BROKER is not set")
+	}
 	reader := kafka.NewReader(kafka.ReaderConfig{
-		Brokers: []string{"localhost:9092"},
+		Brokers: []string{host},
 		Topic:   "events",
 		GroupID: "clickhouse-consumer",
 	})

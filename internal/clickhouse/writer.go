@@ -2,6 +2,8 @@ package clickhousewriter
 
 import (
 	"context"
+	"log"
+	"os"
 
 	"github.com/hakrsh/clickhouse-event-poc/internal/event"
 
@@ -16,8 +18,12 @@ type Writer struct {
 }
 
 func NewWriter() (*Writer, error) {
+	host := os.Getenv("CLICKHOUSE_HOST")
+	if host == "" {
+		log.Fatal("CLICKHOUSE_HOST is not set")
+	}
 	conn, err := clickhouse.Open(&clickhouse.Options{
-		Addr: []string{"localhost:9000"},
+		Addr: []string{host},
 		Auth: clickhouse.Auth{
 			Database: "analytics",
 			Username: "default",

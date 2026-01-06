@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"log"
+	"os"
 	"time"
 
 	"github.com/hakrsh/clickhouse-event-poc/internal/generator"
@@ -12,8 +13,12 @@ import (
 )
 
 func main() {
+	host := os.Getenv("KAFKA_BROKER")
+	if host == "" {
+		log.Fatal("KAFKA_BROKER is not set")
+	}
 	writer := kafka.NewWriter(kafka.WriterConfig{
-		Brokers: []string{"localhost:9092"},
+		Brokers: []string{host},
 		Topic:   "events",
 	})
 
